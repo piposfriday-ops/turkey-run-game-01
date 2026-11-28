@@ -1,0 +1,26 @@
+// Turkey Run — Thanksgiving Escape: hand-in program.
+// Copies game/ and screenshots/ into the output directory, then writes
+// dossier.json with buildDossier from vendor/makefun-game.ts.
+// Node 22 standard library only; no network, no installs.
+import { cp, mkdir, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-game.ts";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+await mkdir(out, { recursive: true });
+await cp(join(root, "game"), join(out, "game"), { recursive: true });
+await cp(join(root, "screenshots"), join(out, "screenshots"), {
+  recursive: true,
+});
+
+const dossier = await buildDossier(out, {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game: { max_files: 993, max_bytes: 50331648, path_max_bytes: 1000 },
+});
+
+await writeFile(join(out, "dossier.json"), dossier);
+console.log(`wrote ${join(out, "dossier.json")}`);

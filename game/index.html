@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turkey Run — Thanksgiving Escape</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #2b1a12;
+        min-height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: Georgia, "Times New Roman", serif;
+        color: #ffe9b8;
+      }
+      #wrap {
+        width: min(96vw, 960px);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 4px solid #e8963c;
+        border-radius: 10px;
+        background: #f7b267;
+        box-sizing: border-box;
+      }
+      #help {
+        margin: 10px 4px 0;
+        font-size: 15px;
+        line-height: 1.5;
+        text-align: center;
+        color: #f4d58d;
+      }
+      #help b {
+        color: #ffe9b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <canvas id="game" width="960" height="540"></canvas>
+      <p id="help">
+        <b>Turkey Run — Thanksgiving Escape.</b> The farmer is coming and the
+        oven is lit. Move with <b>← →</b> or <b>A / D</b>, jump with
+        <b>Space</b>, hide behind a hay bale with <b>↓ / S</b> when the farmer
+        gets close. Grab corn, dodge knives and ovens, and reach the woods
+        1800 m away. <b>P</b> pauses, <b>M</b> mutes, <b>R</b> restarts.
+      </p>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
