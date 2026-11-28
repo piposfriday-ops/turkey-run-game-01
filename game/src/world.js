@@ -187,4 +187,25 @@ export class World {
       { type: "pumpkin", x: 900, y: CFG.GROUND_Y },
     ];
   }
+
+  // Kitchen-stage scene for the ?shot=play screenshot: the lit oven
+  // (the brief's first dodge target) must be visible alongside the knife.
+  // The end shot keeps using demoScene(), so it is untouched.
+  kitchenScene() {
+    this.reset(7);
+    this.distance = 1250;
+    this.stageIndex = 2;
+    this.speed =
+      CFG.BASE_SPEED + CFG.SPEED_PER_M * 1250 + CFG.STAGE_SPEED_BONUS * 2;
+    this.cornGot = 12;
+    this.entities = [
+      { type: "hay", x: 300, y: CFG.GROUND_Y },
+      { type: "fence", x: 272, y: CFG.GROUND_Y },
+      { type: "oven", x: 560, y: CFG.GROUND_Y },
+      { type: "corn", x: 640, y: CFG.GROUND_Y },
+      { type: "corn", x: 686, y: CFG.GROUND_Y - 52 },
+      { type: "corn", x: 732, y: CFG.GROUND_Y },
+      { type: "knife", x: 830, y: 150, swing: 0.6, swingSpeed: 2.6 },
+    ];
+  }
 }

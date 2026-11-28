@@ -240,7 +240,7 @@ class Game {
       this.render();
     } else if (SHOT === "play") {
       this.state = "play";
-      this.world.demoScene();
+      this.world.kitchenScene();
       this.score = 1240;
       this.lives = 3;
       this.turkey.x = 170;
